@@ -1,16 +1,16 @@
 # 4. Build the dashboard in Tableau
 
-[Back: layers in QGIS](3-qgis.md) | [Next: the story](5-design.md)
+[Back: layers in QGIS](3-qgis.md) | [Next: the design](5-design.md)
 
-The dashboard has six sheets. Each number is one of them:
+The dashboard is composed of six sheets, numbered in the figure:
 
 ![The dashboard with six numbered areas: 1 turns, 2 country, 3 map, 4 winners, 5 team victories, 6 driver victories](../images/tutorial/sheets.png)
 
-I used Tableau 2024.2. The free version, [Tableau Public](https://public.tableau.com), is enough if you use the CSV files.
+The dashboard was developed in Tableau 2024.2. With the CSV files, the free version, [Tableau Public](https://public.tableau.com), is sufficient.
 
 ## Connect the data sources
 
-I use five data sources: the local `f1` PostgreSQL database and four GeoJSON files from `data/` (`areas.geojson`, `streets.geojson`, `sectors.geojson`, and `turns.geojson`). If you do not have PostgreSQL, or if you use Tableau Public (which does not connect to PostgreSQL), connect to `data/winners.csv` and `data/turns.csv` instead.
+The original workbook uses five data sources: the local `f1` PostgreSQL database and four GeoJSON files from `data/` (`areas.geojson`, `streets.geojson`, `sectors.geojson`, and `turns.geojson`). Without PostgreSQL, or with Tableau Public (which does not connect to it), connect to `data/winners.csv` and `data/turns.csv` instead.
 
 1. Open Tableau 2024.2 and connect to PostgreSQL (`f1`), or open `winners.csv` and `turns.csv` as Text files.
 2. Add the four spatial files (`areas.geojson`, `streets.geojson`, `sectors.geojson`, `turns.geojson`) using Spatial file connections. All five sources appear in the Data pane.
@@ -27,7 +27,7 @@ I use five data sources: the local `f1` PostgreSQL database and four GeoJSON fil
 
 ### Sheet 4: winners
 
-Create a sheet named `winners`. Set the mark type to `Text`, drag `year`, `driver`, and `team` onto `Text`, and place `year` on `Color` using a continuous green-to-yellow palette. You should see the list of 42 winners coloured from green (1973) to yellow (2025).
+Create a sheet named `winners`. Set the mark type to `Text`, drag `year`, `driver`, and `team` onto `Text`, and place `year` on `Color` using a continuous green-to-yellow palette. The sheet shows the 42 winners coloured from green (1973) to yellow (2025).
 
 ### Sheet 5: team victories
 
@@ -52,8 +52,8 @@ Create a sheet named `country`. With `countries.geojson`, double-click `Geometry
 3. Where each panel will sit, add a `Blank` object with a black background and about 50% opacity. Then float `winners`, `team victories`, `driver victories`, `turns`, and `country` on top of them.
 4. For each floating sheet, set the background to transparent via `Format > Shading > None`. The map remains visible behind the translucent panels.
 
-## Publish safely
+## Before publishing
 
-1. If you connected to PostgreSQL, create an extract, so nobody needs your database.
-2. Open the `.twb` file in a text editor and search for `password`, `username` and `server`. If something appears, do not share that file.
-3. Remember that everything saved to Tableau Public can be seen by anyone.
+1. If you connected to PostgreSQL, create an extract, so that the dashboard does not depend on the database.
+2. Open the `.twb` file in a text editor and search for `password`, `username` and `server`. Do not share the file if it contains credentials.
+3. By default, workbooks saved to Tableau Public are visible to everyone.

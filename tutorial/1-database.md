@@ -2,9 +2,9 @@
 
 [Back to the start](../README.md) | [Next: the map](2-map-data.md)
 
-In this part, I load the Formula 1 results into a local PostgreSQL database and export the two CSV tables used by the dashboard. If you only want the dashboard, skip this page: the two tables are already in [`data/`](../data).
+This page describes how to load the Formula 1 results into a local PostgreSQL database and export the two CSV tables used by the dashboard. Both tables are already included in [`data/`](../data), so this step is optional.
 
-## What you need
+## Requirements
 
 - PostgreSQL installed locally (with `createdb` and `psql` available in your terminal).
 - Python with `psycopg2` if you want to run the export script.
@@ -12,10 +12,10 @@ In this part, I load the Formula 1 results into a local PostgreSQL database and 
 
 ## Load F1DB into PostgreSQL
 
-Warning: the F1DB SQL file starts by deleting existing tables with `DROP TABLE`. Always load it into a new, empty database so you do not overwrite anything else.
+Warning: the F1DB SQL file starts by deleting existing tables with `DROP TABLE`. Always load it into a new, empty database to avoid overwriting other data.
 
 1. Download `f1db-sql-postgresql-single-inserts.zip` from the latest release and unzip it. You should see `f1db-sql-postgresql-single-inserts.sql` in the extracted folder.
-2. On Windows, open Command Prompt (`cmd`) and set UTF-8 encoding before running PostgreSQL commands so driver names like `Häkkinen` do not break:
+2. On Windows, open Command Prompt (`cmd`) and set UTF-8 encoding before running PostgreSQL commands so that names such as `Häkkinen` are read correctly:
    ```cmd
    set PGCLIENTENCODING=UTF8
    ```
@@ -29,11 +29,11 @@ Warning: the F1DB SQL file starts by deleting existing tables with `DROP TABLE`.
    ```cmd
    psql -U postgres -d f1 -1 -v ON_ERROR_STOP=1 -f f1db-sql-postgresql-single-inserts.sql
    ```
-   You will see `NOTICE` lines saying `"does not exist, skipping"` at the start. That is normal because the script drops tables before creating them. At the end, the command finishes without errors.
+   The first lines show `NOTICE` messages with the text `"does not exist, skipping"`. This is expected, because the script drops the tables before creating them. The command must finish without errors.
 
 ## How the tables connect
 
-F1DB has 30 tables. The dashboard needs five:
+F1DB has 30 tables. The dashboard uses five:
 
 ![Diagram of the five tables: circuit joins race, and race, driver and constructor join race_data](../images/tutorial/tables.png)
 
@@ -51,7 +51,7 @@ They connect through four ID matches:
 - `race_data.driver_id = driver.id`
 - `race_data.constructor_id = constructor.id`
 
-## Understand the SQL queries
+## SQL queries
 
 Both queries live in [`scripts/f1db_queries.sql`](../scripts/f1db_queries.sql). This one finds the winners:
 
@@ -96,4 +96,4 @@ The `turns` query is shorter:
    ```
 2. Open `data/winners.csv` and `data/turns.csv` to confirm the files exist. You should see 42 race winners (starting with `1973,Fittipaldi,Lotus`) and 24 circuits for 2025 (with `interlagos,15`).
 
-**Why the latest edition:** F1DB is corrected over time. The November 2025 edition gave Montreal 13 turns, and later ones give 14.
+**Note on the edition:** F1DB is corrected over time. The November 2025 edition gave Montreal 13 turns, and later ones give 14.

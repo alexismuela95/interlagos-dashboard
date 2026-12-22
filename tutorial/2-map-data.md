@@ -2,15 +2,15 @@
 
 [Back: the database](1-database.md) | [Next: layers in QGIS](3-qgis.md)
 
-The map needs two things: the track, and the city around it.
+The map combines two sources: the track and its urban surroundings.
 
 ## The track
 
 1. Open the [f1-circuits](https://github.com/bacinger/f1-circuits) repository by Tomislav Bacinger.
-2. Go to the `circuits` folder and open `br-1940.geojson`. That is Interlagos.
+2. Go to the `circuits` folder and open `br-1940.geojson`. This file corresponds to Interlagos.
 3. Use the download button and save the file.
 
-A GeoJSON file is plain text with coordinates. This one holds a single line: the shape of the circuit.
+A GeoJSON file is plain text with coordinates. This file contains a single line with the layout of the circuit.
 
 ## The city
 
@@ -32,11 +32,11 @@ The streets and buildings come from [OpenStreetMap](https://www.openstreetmap.or
 
 **Check:** the file opens in a text editor and its first lines mention OpenStreetMap and ODbL.
 
-## Before you publish
+## Licenses
 
-Free to use does not mean free of rules. Write down each source while you download, not at the end.
+The three sources are open, but each one has its own conditions. It is advisable to record them at the time of download.
 
-| Source | License | What it asks for |
+| Source | License | Requirement |
 |:--|:--|:--|
 | f1-circuits | MIT | Keep the copyright notice |
 | OpenStreetMap | ODbL | Write "© OpenStreetMap contributors", and share the derived data under ODbL |
